@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивный гайд: Натуральные числа / Натурал сандар</title>
+    <style>
+        /* --- ЦВЕТОВАЯ ПАЛИТРА И ПЕРЕМЕННЫЕ (Академическая тема №5) --- */
+        :root {
+            --primary-color: #1e293b;       /* Темно-синий / грифельный */
+            --primary-light: #334155;
+            --accent-color: #06b6d4;        /* Яркий бирюзовый */
+            --accent-hover: #0891b2;
+            --bg-color: #f8fafc;            /* Светло-серый (Paper-style) */
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            --text-muted: #475569;
+            --success-color: #22c55e;       /* Мягкий зеленый */
+            --error-color: #ef4444;         /* Мягкий красный */
+            --border-color: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- ОБЩИЕ СТИЛИ --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- ШАПКА И НАВИГАЦИЯ --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            background-color: var(--card-bg);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lang-switcher, .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn:hover {
+            background-color: var(--border-color);
+        }
+
+        .btn.active {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* --- ОСНОВНОЙ КОНТЕНТ --- */
+        main {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        section h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Тэги */
+        .tag {
+            background-color: #ecfeff;
+            color: #0891b2;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #cffafe;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        /* --- ТЕОРИЯ (GRID СЕТКА) --- */
+        .grid-theory {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .theory-card {
+            background-color: var(--bg-color);
+            border-radius: 8px;
+            padding: 20px;
+            border-top: 4px solid var(--primary-light);
+        }
+
+        .theory-card h3 {
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        /* Оформление формул MathML */
+        .math-block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+
+        /* --- ЛАБОРАТОРИЯ (ИНТЕРАКТИВ) --- */
+        .lab-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .controls-panel {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .visualizer-box {
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 220px;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* --- РАЗБОР ПРИМЕРОВ --- */
+        .example-block {
+            border: 2px solid #e0f2fe;
+            background-color: #f0f9ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .example-block::before {
+            content: "💡";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            padding: 0 5px;
+            font-size: 1.2rem;
+        }
+
+        ins {
+            text-decoration: none;
+            border-bottom: 2px dashed var(--accent-color);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* --- ТРЕНАЖЕР (10 ЗАДАЧ) --- */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .quiz-item {
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--border-color);
+            transition: border-color 0.3s;
+        }
+
+        .quiz-item.correct {
+            border-left-color: var(--success-color);
+        }
+
+        .quiz-item.incorrect {
+            border-left-color: var(--error-color);
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .quiz-input-group {
+            display: flex;
+            gap: 10px;
+            max-width: 400px;
+        }
+
+        .quiz-input-group input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .quiz-input-group input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.success {
+            color: var(--success-color);
+            display: block;
+        }
+
+        .feedback.error {
+            color: var(--error-color);
+            display: block;
+        }
+
+        /* --- ЛОВУШКИ И ЛАЙФХАКИ (ASIDE) --- */
+        aside {
+            background-color: #fff1f2;
+            border: 1px solid #ffe4e6;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        aside h3 {
+            color: #e11d48;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- ПОДВАЛ И ИТОГИ --- */
+        .summary-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+        }
+
+        .summary-box h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--primary-light);
+        }
+
+        /* --- АДАПТИВНАЯ ПЕЧАТЬ (CSS MEDIA PRINT) --- */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+
+            nav, .btn, .controls-panel, .quiz-input-group, footer, .action-buttons {
+                display: none !important;
+            }
+
+            section, aside, .theory-card, .example-block, .quiz-item {
+                border: 1px solid #000 !important;
+                box-shadow: none !important;
+                background: white !important;
+                color: black !important;
+                page-break-inside: avoid;
+                margin-bottom: 15px !important;
+                padding: 15px !important;
+            }
+
+            header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 2px solid #000 !important;
+                padding: 20px 0 !important;
+            }
+
+            header p {
+                color: black !important;
+            }
+
+            .feedback {
+                display: block !important;
+                color: black !important;
+                font-style: italic;
+            }
+
+            .feedback::before {
+                content: "[Правильный ответ: " attr(data-right) "] ";
+            }
+
+            h2 {
+                border-left: none !important;
+                padding-left: 0 !important;
+                text-decoration: underline;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 id="main-title">Натуральные числа</h1>
+            <p id="main-subtitle">Понятный интерактивный путеводитель по миру чисел для 5 класса</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="lang-switcher">
+                <button class="btn active" id="btn-ru" onclick="switchLanguage('ru')">🇷🇺 Русский</button>
+                <button class="btn" id="btn-kk" onclick="switchLanguage('kk')">🇰🇿 Қазақша</button>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="window.print()" id="btn-pdf">📄 Скачать PDF / Печать</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main>
+            
+            <section id="sec-intro">
+                <h2 data-key="intro_title">Зачем нам числа?</h2>
+                <p data-key="intro_text">
+                    Представь, что тебе нужно посчитать яблоки в корзине, количество друзей на дне рождения или этажи в самом высоком небоскребе Казахстана. Во всех этих случаях на помощь приходят <span class="tag">натуральные числа</span>. Мы пользуемся ими каждый день, даже не задумываясь! Это древнейшее изобретение человечества для счета предметов.
+                </p>
+            </section>
+
+            <section id="sec-theory">
+                <h2 data-key="theory_title">Теоретический экспресс</h2>
+                <div class="grid-theory">
+                    <div class="theory-card">
+                        <h3 data-key="card1_title">Что это такое?</h3>
+                        <p data-key="card1_text">Натуральные числа — это числа, которые используются при счете предметов. Самое маленькое натуральное число — это единица (1). Самого большого числа не существует, потому что ряд бесконечен.</p>
+                        <div class="math-block">
+                            <math xmlns="http://www.w3.org/1998/Math/MathML">
+                                <mi>N</mi>
+                                <mo>=</mo>
+                                <mo>{</mo>
+                                <mn>1</mn>
+                                <mo>,</mo>
+                                <mn>2</mn>
+                                <mo>,</mo>
+                                <mn>3</mn>
+                                <mo>,</mo>
+                                <mn>4</mn>
+                                <mo>,</mo>
+                                <mo>...</mo>
+                                <mo>}</mo>
+                            </math>
+                        </div>
+                    </div>
+                    <div class="theory-card">
+                        <h3 data-key="card2_title">А как же Ноль?</h3>
+                        <p data-key="card2_text">Запомни: <span class="tag">Число 0 не является натуральным</span>! Мы ведь не начинаем считать предметы с нуля («ноль яблок, одно яблоко...»). Ноль означает отсутствие предметов.</p>
+                    </div>
+                    <div class="theory-card">
+                        <h3 data-key="card3_title">Разрядный состав</h3>
+                        <p data-key="card3_text">Любое большое число строится по разрядам: единицы, десятки, сотни, тысячи. Каждые 3 разряда объединяются в классы (класс единиц, класс тысяч, класс миллионов).</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-lab">
+                <h2 data-key="lab_title">Цифровая лаборатория чисел</h2>
+                <p style="margin-bottom: 15px;" data-key="lab_desc">Двигай ползунки, чтобы увидеть, как строятся числа на координатном луче и распределяются по разрядам!</p>
+                
+                <div class="lab-container">
+                    <div class="controls-panel">
+                        <div class="control-group">
+                            <label for="range-number">
+                                <span data-key="label_num">Выберите число:</span>
+                                <span id="val-number" style="color:var(--accent-color); font-weight:bold;">50</span>
+                            </label>
+                            <input type="range" id="range-number" min="1" max="100" value="50" oninput="updateLab()">
+                        </div>
+                        <div class="control-group">
+                            <label for="range-compare">
+                                <span data-key="label_comp">Второе число для сравнения:</span>
+                                <span id="val-compare" style="color:var(--accent-color); font-weight:bold;">30</span>
+                            </label>
+                            <input type="range" id="range-compare" min="1" max="100" value="30" oninput="updateLab()">
+                        </div>
+                    </div>
+
+                    <div class="visualizer-box">
+                        <svg id="lab-svg" width="800" height="180" viewBox="0 0 800 180">
+                            </svg>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-examples">
+                <h2 data-key="ex_title">Разбираем примеры наглядно</h2>
+                
+                <div class="example-block">
+                    <p><strong data-key="ex1_h">Пример 1. Чтение больших чисел.</strong></p>
+                    <p data-key="ex1_b">Разбиваем число <ins>145023</ins> справа налево по три цифры: 145 023. Читаем: «Сто сорок пять тысяч двадцать три».</p>
+                </div>
+
+                <div class="example-block">
+                    <p><strong data-key="ex2_h">Пример 2. Сравнение чисел.</strong></p>
+                    <p data-key="ex2_b">Число <ins>874</ins> меньше, чем <ins>1012</ins>, потому что в первом числе 3 знака (цифры), а во втором — 4 знака. Чем больше знаков, тем больше натуральное число.</p>
+                </div>
+            </section>
+
+            <section id="sec-quiz">
+                <h2 data-key="quiz_title">Тренажер знаний (Реши 10 задач)</h2>
+                <div class="quiz-container" id="quiz-list">
+                    </div>
+            </section>
+
+            <aside>
+                <h3 data-key="aside_title">⚠️ Осторожно, ловушка!</h3>
+                <p data-key="aside_text">
+                    Частая ошибка на контрольных — считать 0 натуральным числом. Запомни раз и навсегда: <strong>ноль не натуральный</strong>! <br>
+                    Второй лайфхак: если нужно найти «следующее» число, просто прибавь 1. Если «предыдущее» — отними 1.
+                </p>
+            </aside>
+
+            <div class="summary-box">
+                <h3 data-key="sum_title">Подведем итоги</h3>
+                <p data-key="sum_text">Теперь ты знаешь, что натуральные числа начинаются с 1, длятся до бесконечности и помогают нам структурировать мир вокруг. Используй разряды для чтения больших чисел и всегда помни про ловушку с нулем!</p>
+            </div>
+
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Сделано для цифрового образования. Интерактивный учебный материал.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- СЛОВАРЬ ПЕРЕВОДОВ ---
+        const translations = {
+            ru: {
+                main_title: "Натуральные числа",
+                main_subtitle: "Понятный интерактивный путеводитель по миру чисел для 5 класса",
+                intro_title: "Зачем нам числа?",
+                intro_text: "Представь, что тебе нужно посчитать яблоки в корзине, количество друзей на дне рождения или этажи в самом высоком небоскребе Казахстана. Во всех этих случаях на помощь приходят <span class='tag'>натуральные числа</span>. Мы пользуемся ими каждый день, даже не задумываясь! Это древнейшее изобретение человечества для счета предметов.",
+                theory_title: "Теоретический экспресс",
+                card1_title: "Что это такое?",
+                card1_text: "Натуральные числа — это числа, которые используются при счете предметов. Самое маленькое натуральное число — это единица (1). Самого большого числа не существует, потому что ряд бесконечен.",
+                card2_title: "А как же Ноль?",
+                card2_text: "Запомни: <span class='tag'>Число 0 не является натуральным</span>! Мы ведь не начинаем считать предметы с нуля («ноль яблок, одно яблоко...»). Ноль означает отсутствие предметов.",
+                card3_title: "Разрядный состав",
+                card3_text: "Любое большое число строится по разрядам: единицы, десятки, сотни, тысячи. Каждые 3 разряда объединяются в классы (класс единиц, класс тысяч, класс миллионов).",
+                lab_title: "Цифровая лаборатория чисел",
+                lab_desc: "Двигай ползунки, чтобы увидеть, как строятся числа на координатном луче и распределяются по разрядам!",
+                label_num: "Выберите число:",
+                label_comp: "Второе число для сравнения:",
+                ex_title: "Разбираем примеры наглядно",
+                ex1_h: "Пример 1. Чтение больших чисел.",
+                ex1_b: "Разбиваем число <ins>145023</ins> справа налево по три цифры: 145 023. Читаем: «Сто сорок пять тысяч двадцать три».",
+                ex2_h: "Пример 2. Сравнение чисел.",
+                ex2_b: "Число <ins>874</ins> меньше, чем <ins>1012</ins>, потому что в первом числе 3 знака (цифры), а во втором — 4 знака. Чем больше знаков, тем больше натуральное число.",
+                quiz_title: "Тренажер знаний (Реши 10 задач)",
+                aside_title: "⚠️ Осторожно, ловушка!",
+                aside_text: "Частая ошибка на контрольных — считать 0 натуральным числом. Запомни раз и навсегда: <strong>ноль не натуральный</strong>! <br> Второй лайфхак: если нужно найти «следующее» число, просто прибавь 1. Если «предыдущее» — отними 1.",
+                sum_title: "Подведем итоги",
+                sum_text: "Теперь ты знаешь, что натуральные числа начинаются с 1, длятся до бесконечности и помогают нам структурировать мир вокруг. Используй разряды для чтения больших чисел и всегда помни про ловушку с нулем!",
+                btn_check: "Проверить",
+                correct_msg: "🎉 Прекрасно! Абсолютно верно.",
+                incorrect_msg: "❌ Не совсем так. Попробуй еще раз!",
+                footer_txt: "&copy; 2026 Сделано для цифрового образования. Интерактивный учебный материал."
+            },
+            kk: {
+                main_title: "Натурал сандар",
+                main_subtitle: "5-сыныпқа арналған сандар әлеміне интерактивті түсінікті нұсқаулық",
+                intro_title: "Сандар бізге не үшін керек?",
+                intro_text: "Себеттегі алмаларды, туған күндегі достарыңның санын немесе Қазақстанның ең биік ғимаратының қабаттарын санау керек деп елестетші. Осы жағдайлардың бәрінде көмекке <span class='tag'>натурал сандар</span> келеді. Біз оларды күнделікті өмірде байқамай да қолданамыз! Бұл — заттарды санау үшін адамзат ойлап тапқан ең көне құрал.",
+                theory_title: "Теориялық экспресс",
+                card1_title: "Бұл не?",
+                card1_text: "Натурал сандар — заттарды санау үшін қолданылатын сандар. Ең кіші натурал сан — бір (1). Ең үлкен натурал сан болмайды, өйткені сандар қатары шексіз.",
+                card2_title: "Ал нөл ше?",
+                card2_text: "Есіңде сақта: <span class='tag'>0 саны натурал сан емес</span>! Біз заттарды санағанда нөлден бастамаймыз ғой («нөл алма, бір алма...»). Нөл заттың жоқтығын білдіреді.",
+                card3_title: "Разрядтық құрам",
+                card3_text: "Кез келген үлкен сан разрядтардан тұрады: бірліктер, ондықтар, жүздіктер, мыңдықтар. Әрбір 3 разряд класқа бірігеді (бирліктер класы, мыңдықтар класы).",
+                lab_title: "Сандардың цифрлық зертханасы",
+                lab_desc: "Сандардың координаталық сәуледе қалай орналасатынын және разрядтарға қалай бөлінетінін көру үшін жүгірткілерді жылжыт!",
+                label_num: "Санды таңдаңыз:",
+                label_comp: "Салыстыру үшін екінші сан:",
+                ex_title: "Мысалдарды көрнекі түрде талдау",
+                ex1_h: "1-мысал. Үлкен сандарды оқу.",
+                ex1_b: "<ins>145023</ins> санын оңнан солға қарай үш цифрдан бөлеміз: 145 023. Оқылуы: «Жүз қырық бес мың жиырма үш».",
+                ex2_h: "2-мысал. Сандарды салыстыру.",
+                ex2_b: "<ins>874</ins> саны <ins>1012</ins> санынан кіші, өйткені бірінші санда 3 таңба (цифр), ал екіншісінде — 4 таңба бар. Таңбасы көп сан үлкен болады.",
+                quiz_title: "Білім тренажеры (10 тапсырманы орында)",
+                aside_title: "⚠️ Сақ бол, тұзақ!",
+                aside_text: "Бақылау жұмыстарында ең жиі кететін қате — 0-ді натурал сан деп ойлау. Есіңде сақта: <strong>нөл натурал сан емес</strong>! <br> Екінші лайфхак: егер «келесі» санды табу керек болса, 1-ді қос. Егер «алдыңғы» санды табу керек болса, 1-ді азайт.",
+                sum_title: "Қорытынды",
+                sum_text: "Енді сен натурал сандардың 1-ден басталатынын, шексіздікке дейін баратынын және қоршаған әлемді жүйелеуге көмектесетінін білесің. Үлкен сандарды оқу үшін разрядтарды пайдалан және нөлдің тұзағын ұмытпа!",
+                btn_check: "Тексеру",
+                correct_msg: "🎉 Керемет! Мүлдем дұрыс.",
+                incorrect_msg: "❌ Жоқ, қате. Қайтадан байқап көр!",
+                footer_txt: "&copy; 2026 Цифрлық білім беруге арналған. Интерактивті оқу материалы."
+            }
+        };
+
+        // --- ДАННЫЕ ДЛЯ 10 ЗАДАЧ (ДВУЯЗЫЧНЫЕ) ---
+        const quizData = [
+            { id: 1, answers: ["1"], ru: "Какое самое маленькое натуральное число?", kk: "Ең кіші натурал санды көрсетіңіз?" },
+            { id: 2, answers: ["нет", "жоқ", "не существует", "болмайды"], ru: "Назовите самое большое натуральное число (если его нет, напишите 'нет')", kk: "Ең үлкен натурал санды атаңыз (егер болмаса, 'жоқ' деп жазыңыз)" },
+            { id: 3, answers: ["нет", "жоқ", "не натуральное", "емес"], ru: "Является ли число 0 натуральным? (Да/Нет)", kk: "0 саны натурал санға жата ма? (Иә/Жоқ)" },
+            { id: 4, answers: ["99"], ru: "Какое наибольшее двузначное натуральное число?", kk: "Ең үлкен екі таңбалы натурал санды жазыңыз?" },
+            { id: 5, answers: ["100"], ru: "Какое число следует сразу за числом 99?", kk: "99-дан кейін бірден келетін натурал санды атаңыз?" },
+            { id: 6, answers: ["58"], ru: "Какое число предшествует числу 59?", kk: "59-дың алдындағы натурал санды көрсетіңіз?" },
+            { id: 7, answers: [">", "больше", "үлкен"], ru: "Сравните числа: 502 и 499. Какой знак надо поставить? (<, >, =)", kk: "Сандарды салыстырыңыз: 502 және 499. Қай таңбаны қою керек? (<, >, =)" },
+            { id: 8, answers: ["4"], ru: "Сколько цифр (знаков) в числе 2026?", kk: "2026 санында неше цифр бар?" },
+            { id: 9, answers: ["3", "три", "үш"], ru: "В числе 435 определите количество десятков.", kk: "435 санында неше ондық бар?" },
+            { id: 10, answers: ["102", "102"], ru: "Какое наименьшее трехзначное число можно составить из цифр 1, 0, 2 (без повторений)?", kk: "1, 0, 2 цифрларынан құрастыруға болатын ең кіші үш таңбалы санды жазыңыз (цифрлар қайталанбайды)?" }
+        ];
+
+        let currentLang = 'ru';
+
+        // --- ФУНКЦИЯ ПЕРЕКЛЮЧЕНИЯ ЯЗЫКА ---
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Кнопки тумблера
+            document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+            document.getElementById('btn-kk').classList.toggle('active', lang === 'kk');
+            
+            // Текстовые блоки по атрибуту data-key
+            document.querySelectorAll('[data-key]').forEach(elem => {
+                const key = elem.getAttribute('data-key');
+                if (translations[lang][key]) {
+                    elem.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Прямые изменения заголовков страницы
+            document.getElementById('main-title').innerText = translations[lang].main_title;
+            document.getElementById('main-subtitle').innerText = translations[lang].main_subtitle;
+
+            // Перерисовка тренажера и лаборатории
+            renderQuiz();
+            updateLab();
+        }
+
+        // --- ОТРИСОВКА ЗАДАЧ ТРЕНАЖЕРА ---
+        function renderQuiz() {
+            const container = document.getElementById('quiz-list');
+            container.innerHTML = '';
+
+            quizData.forEach((task, index) => {
+                const item = document.createElement('div');
+                item.className = 'quiz-item';
+                item.id = `quiz-item-${task.id}`;
+
+                const questionText = task[currentLang];
+                const btnText = translations[currentLang].btn_check;
+
+                item.innerHTML = `
+                    <div class="quiz-question">${index + 1}. ${questionText}</div>
+                    <div class="quiz-input-group">
+                        <input type="text" id="ans-${task.id}" placeholder="...">
+                        <button class="btn btn-primary" onclick="checkAnswer(${task.id})">${btnText}</button>
+                    </div>
+                    <div class="feedback" id="fb-${task.id}" data-right="${task.answers[0]}"></div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // --- ПРОВЕРКА ОТВЕТОВ ТРЕНАЖЕРА ---
+        function checkAnswer(id) {
+            const userInput = document.getElementById(`ans-${id}`).value.trim().toLowerCase();
+            const feedbackBlock = document.getElementById(`fb-${id}`);
+            const itemBlock = document.getElementById(`quiz-item-${id}`);
+            const task = quizData.find(t => t.id === id);
+
+            // Проверка по массиву возможных верных ответов
+            if (task.answers.includes(userInput)) {
+                feedbackBlock.innerText = translations[currentLang].correct_msg;
+                feedbackBlock.className = "feedback success";
+                itemBlock.className = "quiz-item correct";
+            } else {
+                feedbackBlock.innerText = translations[currentLang].incorrect_msg;
+                feedbackBlock.className = "feedback error";
+                itemBlock.className = "quiz-item incorrect";
+            }
+        }
+
+        // --- ДИНАМИЧЕСКАЯ РАБОТА С ЛАБОРАТОРИЕЙ (SVG ГРАФИКА) ---
+        function updateLab() {
+            const numVal = parseInt(document.getElementById('range-number').value);
+            const compVal = parseInt(document.getElementById('range-compare').value);
+
+            document.getElementById('val-number').innerText = numVal;
+            document.getElementById('val-compare').innerText = compVal;
+
+            const svg = document.getElementById('lab-svg');
+            svg.innerHTML = ''; // Очищаем сцену SVG
+
+            // Базовые параметры координатного луча
+            const startX = 50;
+            const lineY = 130;
+            const endX = 750;
+            const maxVal = 100;
+            const scale = (endX - startX) / maxVal;
+
+            // 1. Рисуем координатный луч (стрелку)
+            const mainLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            mainLine.setAttribute("x1", startX);
+            mainLine.setAttribute("y1", lineY);
+            mainLine.setAttribute("x2", endX);
+            mainLine.setAttribute("y2", lineY);
+            mainLine.setAttribute("stroke", "#475569");
+            mainLine.setAttribute("stroke-width", "3");
+            svg.appendChild(mainLine);
+
+            const arrow = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+            arrow.setAttribute("points", `${endX},${lineY} ${endX-15},${lineY-6} ${endX-15},${lineY+6}`);
+            arrow.setAttribute("fill", "#475569");
+            svg.appendChild(arrow);
+
+            // Точка начала (0) и штрихи крупных делений
+            for(let i=0; i<=100; i+=20) {
+                const curX = startX + i * scale;
+                const tick = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                tick.setAttribute("x1", curX);
+                tick.setAttribute("y1", lineY - 5);
+                tick.setAttribute("x2", curX);
+                tick.setAttribute("y2", lineY + 5);
+                tick.setAttribute("stroke", "#94a3b8");
+                tick.setAttribute("stroke-width", "2");
+                svg.appendChild(tick);
+
+                const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                txt.setAttribute("x", curX);
+                txt.setAttribute("y", lineY + 25);
+                txt.setAttribute("text-anchor", "middle");
+                txt.setAttribute("font-size", "12");
+                txt.setAttribute("fill", "#64748b");
+                txt.textContent = i;
+                svg.appendChild(txt);
+            }
+
+            // 2. Отрисовка Первого числа (Основное)
+            const posX1 = startX + numVal * scale;
+            const dot1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot1.setAttribute("cx", posX1);
+            dot1.setAttribute("cy", lineY);
+            dot1.setAttribute("r", "8");
+            dot1.setAttribute("fill", "#06b6d4");
+            svg.appendChild(dot1);
+
+            const label1 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label1.setAttribute("x", posX1);
+            label1.setAttribute("y", lineY - 15);
+            label1.setAttribute("text-anchor", "middle");
+            label1.setAttribute("font-weight", "bold");
+            label1.setAttribute("fill", "#06b6d4");
+            label1.textContent = numVal;
+            svg.appendChild(label1);
+
+            // 3. Отрисовка Второго числа
+            const posX2 = startX + compVal * scale;
+            const dot2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dot2.setAttribute("cx", posX2);
+            dot2.setAttribute("cy", lineY);
+            dot2.setAttribute("r", "8");
+            dot2.setAttribute("fill", "#1e293b");
+            svg.appendChild(dot2);
+
+            const label2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label2.setAttribute("x", posX2);
+            label2.setAttribute("y", lineY - 32);
+            label2.setAttribute("text-anchor", "middle");
+            label2.setAttribute("font-weight", "bold");
+            label2.setAttribute("fill", "#1e293b");
+            label2.textContent = compVal;
+            svg.appendChild(label2);
+
+            // 4. Текст сравнения наверху экрана SVG
+            let sign = "=";
+            if (numVal > compVal) sign = ">";
+            if (numVal < compVal) sign = "<";
+
+            const compTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            compTxt.setAttribute("x", "400");
+            compTxt.setAttribute("y", "40");
+            compTxt.setAttribute("text-anchor", "middle");
+            compTxt.setAttribute("font-size", "24");
+            compTxt.setAttribute("font-weight", "bold");
+            compTxt.setAttribute("fill", "#0f172a");
+            compTxt.textContent = `${numVal} ${sign} ${compVal}`;
+            svg.appendChild(compTxt);
+
+            // Разрядный разбор основного числа в левом углу
+            const razryadTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            razryadTxt.setAttribute("x", "50");
+            razryadTxt.setAttribute("y", "40");
+            razryadTxt.setAttribute("font-size", "14");
+            razryadTxt.setAttribute("fill", "#475569");
+            
+            const des = Math.floor(numVal / 10);
+            const ed = numVal % 10;
+            const rTxt = currentLang === 'ru' ? 
+                `Разряды: ${des} дес., ${ed} ед.` : 
+                `Разрядтар: ${des} онд., ${ed} бірл.`;
+                
+            razryadTxt.textContent = rTxt;
+            svg.appendChild(razryadTxt);
+        }
+
+        // --- СТАРТ ПРИ ЗАГРУЗКЕ ---
+        window.onload = function() {
+            switchLanguage('ru'); // Первоначальная инициализация на русском
+        };
+    </script>
+</body>
+</html>
